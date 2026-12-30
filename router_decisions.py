@@ -8,22 +8,16 @@ import db_adapter as db
 from cost.gate import EnterpriseDecisionGate
 from plugins.builtin.jev_policy import shadow_policy
 from audit_events import write_audit_event
+from deps import verify_api_key
 
 logger = logging.getLogger("roma.decisions")
 router = APIRouter(prefix="/v1/decisions", tags=["decisions"])
 gate = EnterpriseDecisionGate()
 
 
-def _tenant_from_key(x_api_key: str = Header(None)) -> str:
-    if not x_api_key:
-        raise HTTPException(401, "Missing X-API-Key")
-    tenant = db.get_tenant(x_api_key)
-    if not tenant:
-        tenant_id = x_api_key if len(x_api_key) > 20 else "tenant-" + x_api_key[:12]
-        if not db.get_tenant(tenant_id):
-            raise HTTPException(401, "Invalid API key")
-        return tenant_id
-    return tenant.get("id", x_api_key)
+def _tenant_from_key(x_api_key: str | None) -> str:
+    """Tenant of a valid API key. A tenant id is public and is never a credential."""
+    return verify_api_key(x_api_key)["tenant_id"]
 
 
 @router.post("")
