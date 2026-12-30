@@ -457,6 +457,15 @@
               "type": "string",
               "title": "X-Api-Key"
             }
+          },
+          {
+            "name": "X-Roma-Worker-Token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "X-Roma-Worker-Token"
+            }
           }
         ],
         "requestBody": {
@@ -608,15 +617,26 @@
         ],
         "summary": "Create Wallet",
         "operationId": "create_wallet_v1_crypto_wallets_post",
+        "parameters": [
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/CreateWalletRequest"
               }
             }
-          },
-          "required": true
+          }
         },
         "responses": {
           "201": {
@@ -657,6 +677,15 @@
             "schema": {
               "type": "string",
               "title": "Wallet Id"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "X-Api-Key"
             }
           }
         ],
@@ -710,6 +739,15 @@
               "type": "string",
               "title": "Wallet Id"
             }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "X-Api-Key"
+            }
           }
         ],
         "requestBody": {
@@ -762,6 +800,15 @@
               "type": "string",
               "title": "Wallet Id"
             }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "X-Api-Key"
+            }
           }
         ],
         "requestBody": {
@@ -805,6 +852,17 @@
         ],
         "summary": "Create Ticket",
         "operationId": "create_ticket_v1_support_tickets_post",
+        "parameters": [
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -880,6 +938,15 @@
               "default": 20,
               "title": "Page Size"
             }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "X-Api-Key"
+            }
           }
         ],
         "responses": {
@@ -921,6 +988,179 @@
             "schema": {
               "type": "string",
               "title": "Ticket Id"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TicketDetailResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/support/agent/tickets": {
+      "get": {
+        "tags": [
+          "support_chat"
+        ],
+        "summary": "Agent List Tickets",
+        "description": "H2a-C1: read the tickets of every explicit membership of the principal.\n\n``tenant_id`` may only *narrow* the scope to one already-authorized\nmembership; anything else is a non-enumerating 404 raised here, before any\nservice or database work. The status filter follows the existing\n``TicketStatus`` contract.",
+        "operationId": "agent_list_tickets_v1_support_agent_tickets_get",
+        "parameters": [
+          {
+            "name": "tenant_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Tenant Id"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Page Size"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TicketListResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/support/agent/tickets/{ticket_id}": {
+      "get": {
+        "tags": [
+          "support_chat"
+        ],
+        "summary": "Agent Get Ticket",
+        "description": "H2a-C1: membership-scoped detail, tenant-visible view only.\n\nMissing, malformed, foreign and out-of-scope ticket ids are all a uniform\n404. Reading does not require the ticket to be assigned to the caller, and\ninternal notes stay hidden.",
+        "operationId": "agent_get_ticket_v1_support_agent_tickets__ticket_id__get",
+        "parameters": [
+          {
+            "name": "ticket_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Ticket Id"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
             }
           }
         ],
@@ -964,6 +1204,15 @@
               "type": "string",
               "title": "Ticket Id"
             }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "X-Api-Key"
+            }
           }
         ],
         "requestBody": {
@@ -1004,6 +1253,7 @@
           "support_chat"
         ],
         "summary": "Assign Agent",
+        "description": "H2a self-claim: the agent is always the authenticated principal.\n\nThe route takes no body (``{}`` is tolerated) and rejects any extra field,\nso a caller cannot choose the assignee. The ticket must fall inside the\nprincipal's explicit tenant scope and the E-15 status/CAS contract holds.",
         "operationId": "assign_agent_v1_support_tickets__ticket_id__assign_post",
         "parameters": [
           {
@@ -1014,14 +1264,37 @@
               "type": "string",
               "title": "Ticket Id"
             }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
           }
         ],
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/AssignTicketRequest"
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/AssignSelfRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Request"
               }
             }
           }
@@ -1054,6 +1327,7 @@
           "support_chat"
         ],
         "summary": "Transition Status",
+        "description": "H2a: only the agent the ticket is currently assigned to may transition it.",
         "operationId": "transition_status_v1_support_tickets__ticket_id__transition_post",
         "parameters": [
           {
@@ -1072,6 +1346,22 @@
             "schema": {
               "type": "string",
               "title": "Status"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
             }
           }
         ],
@@ -1113,6 +1403,15 @@
               "type": "string",
               "title": "Ticket Id"
             }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "X-Api-Key"
+            }
           }
         ],
         "requestBody": {
@@ -1141,6 +1440,1463 @@
                 "schema": {
                   "$ref": "#/components/schemas/HTTPValidationError"
                 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/support/auth/login": {
+      "post": {
+        "tags": [
+          "support_chat"
+        ],
+        "summary": "Support Login",
+        "description": "Exchange an owner-provisioned credential for a one-hour support session.\n\nThe raw credential is verified by hash, never stored, echoed or logged; only\nthe CSRF token is returned in the body, the session itself travels in a\nSecure/HttpOnly cookie.",
+        "operationId": "support_login_v1_support_auth_login_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SupportLoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SupportSessionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/support/auth/logout": {
+      "post": {
+        "tags": [
+          "support_chat"
+        ],
+        "summary": "Support Logout",
+        "description": "Revoke the current support session and clear the cookie.",
+        "operationId": "support_logout_v1_support_auth_logout_post",
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          }
+        }
+      }
+    },
+    "/v1/support/auth/session": {
+      "get": {
+        "tags": [
+          "support_chat"
+        ],
+        "summary": "Support Session",
+        "description": "Describe the current support session (no tokens, no credentials).",
+        "operationId": "support_session_v1_support_auth_session_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Support Session V1 Support Auth Session Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/test-alert": {
+      "post": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Test Alert",
+        "description": "Отправить тестовый алерт через заданный канал (или все).",
+        "operationId": "test_alert_admin_test_alert_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TestAlertRequest",
+                "default": {
+                  "message": "🧪 Тестовый алерт ROMA Execution Bridge v2.1.0"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/invites/create": {
+      "post": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Admin Create Invite",
+        "description": "Create a new invite code (admin only).",
+        "operationId": "admin_create_invite_admin_invites_create_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "type": "object",
+                "title": "Payload"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/invites": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Admin List Invites",
+        "description": "List all invite codes with usage status.",
+        "operationId": "admin_list_invites_admin_invites_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/invites/deactivate": {
+      "post": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Admin Deactivate Invite",
+        "description": "Deactivate an invite code.",
+        "operationId": "admin_deactivate_invite_admin_invites_deactivate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "type": "object",
+                "title": "Payload"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Admin Page",
+        "description": "Admin dashboard HTML page.",
+        "operationId": "admin_page_admin_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/verification-stats": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Get Verification Stats",
+        "description": "Return verification statistics for the last 24h.",
+        "operationId": "get_verification_stats_admin_verification_stats_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/backends": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Admin Backends",
+        "description": "List available execution backends and their status.",
+        "operationId": "admin_backends_admin_backends_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/analytics": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Admin Analytics",
+        "description": "Get analytics overview (JSON).",
+        "operationId": "admin_analytics_admin_analytics_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/analytics/users": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Admin Analytics Users",
+        "description": "Get user list for analytics.",
+        "operationId": "admin_analytics_users_admin_analytics_users_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/analytics/events": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Admin Analytics Events",
+        "description": "Get paginated event list.",
+        "operationId": "admin_analytics_events_admin_analytics_events_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/feedback": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Admin Feedback",
+        "description": "Get feedback list (JSON).",
+        "operationId": "admin_feedback_admin_feedback_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/email-stats": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Admin Email Stats",
+        "description": "Get email sending statistics.",
+        "operationId": "admin_email_stats_admin_email_stats_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/invite": {
+      "post": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Admin Invite",
+        "description": "Send beta invitations. Dry-run while the email provider is console-only.",
+        "operationId": "admin_invite_admin_invite_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/webhooks/cloudpayments": {
+      "post": {
+        "tags": [
+          "webhooks"
+        ],
+        "summary": "Cloudpayments Webhook",
+        "operationId": "cloudpayments_webhook_webhooks_cloudpayments_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/webhooks/email": {
+      "post": {
+        "tags": [
+          "webhooks"
+        ],
+        "summary": "Sendgrid Webhook",
+        "description": "Receive SendGrid event notifications.\nEvents: delivered, open, click, bounce, dropped, spamreport.\nSee: https://docs.sendgrid.com/for-developers/tracking-events/event",
+        "operationId": "sendgrid_webhook_webhooks_email_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/login": {
+      "get": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Login Page",
+        "description": "Show login form.",
+        "operationId": "login_page_auth_login_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Login",
+        "description": "Process login form submission.",
+        "operationId": "login_auth_login_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/logout": {
+      "get": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Logout",
+        "description": "Clear session and redirect to login.",
+        "operationId": "logout_auth_logout_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/signup": {
+      "get": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Signup Page",
+        "description": "Signup form; ``invite`` and ``email`` come straight from the invitation link.",
+        "operationId": "signup_page_auth_signup_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Signup",
+        "description": "Register new user with email/password. Sends verification email.",
+        "operationId": "signup_auth_signup_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "type": "object",
+                "title": "Payload"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/verify-email": {
+      "get": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Verify Email Endpoint",
+        "description": "Verify the address and hand the tenant its API key — once.\n\nThe key is minted here, not at signup: until the address is confirmed nobody\nhas proven they own the mailbox the account was created with, so the\ncredential is created at the one moment it can actually be handed over. The\nplaintext lives only in this response (``no-store``); the database keeps the\ndigest. The token is burned by the same UPDATE that flips ``email_verified``\n(single use and expiry are its predicates), so a replay matches no row and\nnever reaches the key.",
+        "operationId": "verify_email_endpoint_auth_verify_email_get",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/resend-verification": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Resend Verification",
+        "description": "Resend verification email.",
+        "operationId": "resend_verification_auth_resend_verification_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "type": "object",
+                "title": "Payload"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/oauth/login/{provider}": {
+      "get": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Oauth Login",
+        "description": "Redirect to Google or GitHub OAuth authorization page.",
+        "operationId": "oauth_login_auth_oauth_login__provider__get",
+        "parameters": [
+          {
+            "name": "provider",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Provider"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/oauth/callback/{provider}": {
+      "get": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Oauth Callback",
+        "description": "Handle OAuth callback — exchange code, create/update user, start session.",
+        "operationId": "oauth_callback_auth_oauth_callback__provider__get",
+        "parameters": [
+          {
+            "name": "provider",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Provider"
+            }
+          },
+          {
+            "name": "code",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Code"
+            }
+          },
+          {
+            "name": "error",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Error"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/billing/top-up": {
+      "post": {
+        "tags": [
+          "billing"
+        ],
+        "summary": "Top Up Balance",
+        "description": "Admin-only manual balance credit. Requires admin API key + IP allowlist.\n\nNon-admin callers get 403; the credited tenant is an EXPLICIT admin-supplied\ntarget (never derived from the caller), and the action is audited.",
+        "operationId": "top_up_balance_billing_top_up_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "type": "object",
+                "title": "Payload"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/billing/create-checkout-session": {
+      "post": {
+        "tags": [
+          "billing"
+        ],
+        "summary": "Create Checkout Session",
+        "description": "Создаёт платёжную ссылку CloudPayments (hosted page).\nВозвращает {\"url\": \"https://...\"}.",
+        "operationId": "create_checkout_session_billing_create_checkout_session_post",
+        "parameters": [
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckoutRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/billing/ledger": {
+      "get": {
+        "tags": [
+          "billing"
+        ],
+        "summary": "Get Billing Ledger",
+        "description": "История списаний (дебет/кредит) для текущего tenant.",
+        "operationId": "get_billing_ledger_billing_ledger_get",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/billing/spend-cap": {
+      "get": {
+        "tags": [
+          "billing"
+        ],
+        "summary": "Check Spend Cap Endpoint",
+        "description": "Проверить, хватит ли бюджета на задачу с указанной стоимостью.",
+        "operationId": "check_spend_cap_endpoint_billing_spend_cap_get",
+        "parameters": [
+          {
+            "name": "estimated_cost_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "default": 0.0,
+              "title": "Estimated Cost Usd"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/billing/balance": {
+      "get": {
+        "tags": [
+          "billing"
+        ],
+        "summary": "Get Balance Endpoint",
+        "description": "Текущий баланс, план и spend-cap тенанта (короткий ответ для AI).",
+        "operationId": "get_balance_endpoint_billing_balance_get",
+        "parameters": [
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/status/{job_id}": {
+      "get": {
+        "tags": [
+          "jobs-public"
+        ],
+        "summary": "Get Status",
+        "operationId": "get_status_status__job_id__get",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RomaStatusResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/cancel/{job_id}": {
+      "post": {
+        "tags": [
+          "jobs-public"
+        ],
+        "summary": "Cancel Job",
+        "operationId": "cancel_job_cancel__job_id__post",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/complete/{job_id}": {
+      "post": {
+        "tags": [
+          "jobs-public"
+        ],
+        "summary": "Complete Job",
+        "operationId": "complete_job_complete__job_id__post",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Insufficient funds",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jobs": {
+      "get": {
+        "tags": [
+          "jobs-public"
+        ],
+        "summary": "List Jobs",
+        "operationId": "list_jobs_jobs_get",
+        "parameters": [
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/submit": {
+      "post": {
+        "tags": [
+          "jobs-public"
+        ],
+        "summary": "Submit Task",
+        "operationId": "submit_task_submit_post",
+        "parameters": [
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RomaTaskInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RomaTaskResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Job denied: quota or spend limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/beta": {
+      "get": {
+        "tags": [
+          "beta"
+        ],
+        "summary": "Beta Page",
+        "operationId": "beta_page_beta_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/beta/apply": {
+      "post": {
+        "tags": [
+          "beta"
+        ],
+        "summary": "Beta Apply",
+        "operationId": "beta_apply_beta_apply_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "type": "object",
+                "title": "Payload"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/beta/leads": {
+      "get": {
+        "tags": [
+          "beta"
+        ],
+        "summary": "Beta Leads",
+        "operationId": "beta_leads_beta_leads_get",
+        "parameters": [
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/beta/status": {
+      "get": {
+        "tags": [
+          "beta"
+        ],
+        "summary": "Beta Status",
+        "description": "Public endpoint: check beta status and capacity.",
+        "operationId": "beta_status_api_beta_status_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/beta/validate-invite": {
+      "get": {
+        "tags": [
+          "beta"
+        ],
+        "summary": "Beta Validate Invite",
+        "description": "Check if an invite code is valid (pre-signup).",
+        "operationId": "beta_validate_invite_api_beta_validate_invite_get",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Code"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/account": {
+      "get": {
+        "tags": [
+          "account"
+        ],
+        "summary": "Account Page",
+        "description": "Account form with the session-bound CSRF token.",
+        "operationId": "account_page_account_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/account/rotate-key": {
+      "post": {
+        "tags": [
+          "account"
+        ],
+        "summary": "Rotate Api Key",
+        "description": "Rotate the tenant API key: one transaction, then the registry switch-over.",
+        "operationId": "rotate_api_key_account_rotate_key_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
               }
             }
           }
@@ -1221,7 +2977,7 @@
     "/stats/daily": {
       "get": {
         "summary": "Daily Stats",
-        "description": "Daily job/GPU stats from PostgreSQL.",
+        "description": "Daily job/GPU stats (last 7 days) for the calling tenant only.\n\nWas public and aggregated over every tenant; the dashboard reads it with the\nsession cookie, scripts with X-API-Key.",
         "operationId": "daily_stats_stats_daily_get",
         "responses": {
           "200": {
@@ -1251,6 +3007,23 @@
         }
       }
     },
+    "/ready": {
+      "get": {
+        "summary": "Ready",
+        "description": "Readiness probe — PG connected + pool healthy (fail-closed).",
+        "operationId": "ready_ready_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
     "/metrics": {
       "get": {
         "summary": "Metrics",
@@ -1261,253 +3034,6 @@
             "content": {
               "application/json": {
                 "schema": {}
-              }
-            }
-          }
-        }
-      }
-    },
-    "/submit": {
-      "post": {
-        "summary": "Submit GPU/LLM job (with billing enforcement)",
-        "operationId": "submit_task_submit_post",
-        "parameters": [
-          {
-            "name": "x-api-key",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "title": "X-Api-Key"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/RomaTaskInput"
-              }
-            }
-          }
-        },
-        "responses": {
-          "202": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/RomaTaskResponse"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          },
-          "402": {
-            "description": "Spend cap exceeded",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/BillingError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/status/{job_id}": {
-      "get": {
-        "summary": "Get Status",
-        "operationId": "get_status_status__job_id__get",
-        "parameters": [
-          {
-            "name": "job_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "title": "Job Id"
-            }
-          },
-          {
-            "name": "x-api-key",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "title": "X-Api-Key"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/RomaStatusResponse"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/cancel/{job_id}": {
-      "post": {
-        "summary": "Cancel Job",
-        "operationId": "cancel_job_cancel__job_id__post",
-        "parameters": [
-          {
-            "name": "job_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "title": "Job Id"
-            }
-          },
-          {
-            "name": "x-api-key",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "title": "X-Api-Key"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/complete/{job_id}": {
-      "post": {
-        "summary": "Complete job — triggers actual billing recalculation with real GPU-seconds",
-        "operationId": "complete_job_complete__job_id__post",
-        "parameters": [
-          {
-            "name": "job_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "title": "Job Id"
-            }
-          },
-          {
-            "name": "x-api-key",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "title": "X-Api-Key"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          },
-          "402": {
-            "description": "Spend cap exceeded during completion billing.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/BillingError"
-                }
-              }
-            }
-          }
-        },
-        "description": "When called, recalculates billing based on actual elapsed time (created_at → completed_at) and updates token counts."
-      }
-    },
-    "/jobs": {
-      "get": {
-        "summary": "List Jobs",
-        "operationId": "list_jobs_jobs_get",
-        "parameters": [
-          {
-            "name": "x-api-key",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "title": "X-Api-Key"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
               }
             }
           }
@@ -1565,7 +3091,7 @@
     },
     "/usage": {
       "get": {
-        "summary": "Get tenant usage and billing stats",
+        "summary": "Get Usage",
         "operationId": "get_usage_usage_get",
         "parameters": [
           {
@@ -1578,56 +3104,6 @@
             }
           }
         ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/BillingUsage"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/billing/create-checkout-session": {
-      "post": {
-        "summary": "Create Checkout Session",
-        "description": "Создаёт платёжную ссылку CloudPayments (hosted page).\nВозвращает {\"url\": \"https://...\"}.",
-        "operationId": "create_checkout_session_billing_create_checkout_session_post",
-        "parameters": [
-          {
-            "name": "x-api-key",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "title": "X-Api-Key"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CheckoutRequest"
-              }
-            }
-          }
-        },
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -1919,242 +3395,6 @@
         }
       }
     },
-    "/beta": {
-      "get": {
-        "summary": "Beta Page",
-        "operationId": "beta_page_beta_get",
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            }
-          }
-        }
-      }
-    },
-    "/beta/apply": {
-      "post": {
-        "summary": "Beta Apply",
-        "operationId": "beta_apply_beta_apply_post",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "additionalProperties": true,
-                "type": "object",
-                "title": "Payload"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/beta/leads": {
-      "get": {
-        "summary": "Beta Leads",
-        "operationId": "beta_leads_beta_leads_get",
-        "parameters": [
-          {
-            "name": "x-api-key",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "title": "X-Api-Key"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/auth/login": {
-      "get": {
-        "summary": "Login Page",
-        "description": "Show login form.",
-        "operationId": "login_page_auth_login_get",
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            }
-          }
-        }
-      },
-      "post": {
-        "summary": "Login",
-        "description": "Process login form submission.",
-        "operationId": "login_auth_login_post",
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            }
-          }
-        }
-      }
-    },
-    "/auth/logout": {
-      "get": {
-        "summary": "Logout",
-        "description": "Clear session and redirect to login.",
-        "operationId": "logout_auth_logout_get",
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            }
-          }
-        }
-      }
-    },
-    "/auth/oauth/login/{provider}": {
-      "get": {
-        "summary": "Oauth Login",
-        "description": "Redirect to Google or GitHub OAuth authorization page.",
-        "operationId": "oauth_login_auth_oauth_login__provider__get",
-        "parameters": [
-          {
-            "name": "provider",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "title": "Provider"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/auth/oauth/callback/{provider}": {
-      "get": {
-        "summary": "Oauth Callback",
-        "description": "Handle OAuth callback — exchange code, create/update user, start session.",
-        "operationId": "oauth_callback_auth_oauth_callback__provider__get",
-        "parameters": [
-          {
-            "name": "provider",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "title": "Provider"
-            }
-          },
-          {
-            "name": "code",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "default": "",
-              "title": "Code"
-            }
-          },
-          {
-            "name": "error",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "default": "",
-              "title": "Error"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/dashboard": {
       "get": {
         "summary": "Dashboard",
@@ -2187,262 +3427,16 @@
           }
         }
       }
-    },
-    "/webhooks/cloudpayments": {
-      "post": {
-        "summary": "Cloudpayments Webhook",
-        "operationId": "cloudpayments_webhook_webhooks_cloudpayments_post",
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            }
-          }
-        }
-      }
-    },
-    "/webhooks/email": {
-      "post": {
-        "summary": "Sendgrid Webhook",
-        "description": "Receive SendGrid event notifications.\nEvents: delivered, open, click, bounce, dropped, spamreport.\nSee: https://docs.sendgrid.com/for-developers/tracking-events/event",
-        "operationId": "sendgrid_webhook_webhooks_email_post",
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            }
-          }
-        }
-      }
-    },
-    "/admin": {
-      "get": {
-        "summary": "Admin Page",
-        "description": "Admin dashboard HTML page.",
-        "operationId": "admin_page_admin_get",
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            }
-          }
-        }
-      }
-    },
-    "/admin/analytics": {
-      "get": {
-        "summary": "Admin Analytics",
-        "description": "Get analytics overview (JSON).",
-        "operationId": "admin_analytics_admin_analytics_get",
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            }
-          }
-        }
-      }
-    },
-    "/admin/analytics/users": {
-      "get": {
-        "summary": "Admin Analytics Users",
-        "description": "Get user list for analytics.",
-        "operationId": "admin_analytics_users_admin_analytics_users_get",
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            }
-          }
-        }
-      }
-    },
-    "/admin/analytics/events": {
-      "get": {
-        "summary": "Admin Analytics Events",
-        "description": "Get paginated event list.",
-        "operationId": "admin_analytics_events_admin_analytics_events_get",
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            }
-          }
-        }
-      }
-    },
-    "/admin/feedback": {
-      "get": {
-        "summary": "Admin Feedback",
-        "description": "Get feedback list (JSON).",
-        "operationId": "admin_feedback_admin_feedback_get",
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            }
-          }
-        }
-      }
-    },
-    "/admin/email-stats": {
-      "get": {
-        "summary": "Admin Email Stats",
-        "description": "Get email sending statistics.",
-        "operationId": "admin_email_stats_admin_email_stats_get",
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            }
-          }
-        }
-      }
-    },
-    "/admin/invite": {
-      "post": {
-        "summary": "Admin Invite",
-        "description": "Send beta invitations. Dry-run if no SendGrid API key.",
-        "operationId": "admin_invite_admin_invite_post",
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/tenants/{tenant_id}/billing": {
-      "get": {
-        "summary": "Get tenant billing ledger",
-        "description": "Full append-only billing ledger: GPU-sec debits, token debits, credits, balance.",
-        "parameters": [
-          {
-            "name": "tenant_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-api-key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Billing entries",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/BillingUsage"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Invalid API key"
-          },
-          "402": {
-            "description": "Spend cap exceeded",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/BillingError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/tenants/{tenant_id}/usage": {
-      "get": {
-        "summary": "Get tenant usage stats",
-        "description": "Cumulative GPU seconds, tokens, and cost for a tenant.",
-        "parameters": [
-          {
-            "name": "tenant_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-api-key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Usage statistics",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/BillingUsage"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Invalid API key"
-          }
-        }
-      }
     }
   },
   "components": {
     "schemas": {
-      "AssignTicketRequest": {
-        "properties": {
-          "agent_id": {
-            "type": "string",
-            "title": "Agent Id"
-          }
-        },
+      "AssignSelfRequest": {
+        "properties": {},
+        "additionalProperties": false,
         "type": "object",
-        "required": [
-          "agent_id"
-        ],
-        "title": "AssignTicketRequest"
+        "title": "AssignSelfRequest",
+        "description": "H2a assign body: empty by contract.\n\n``extra=\"forbid\"`` turns a caller-supplied ``agent_id`` (or any other field)\ninto a 422 instead of a silent ignore — the assignee is always the\nauthenticated principal."
       },
       "ChatMessage": {
         "properties": {
@@ -2584,30 +3578,9 @@
       },
       "CreateMessageRequest": {
         "properties": {
-          "ticket_id": {
-            "type": "string",
-            "format": "uuid",
-            "title": "Ticket Id"
-          },
           "body": {
             "type": "string",
             "title": "Body"
-          },
-          "sender_id": {
-            "type": "string",
-            "title": "Sender Id"
-          },
-          "sender_role": {
-            "$ref": "#/components/schemas/ParticipantRole"
-          },
-          "message_type": {
-            "$ref": "#/components/schemas/MessageType",
-            "default": "text"
-          },
-          "is_internal": {
-            "type": "boolean",
-            "title": "Is Internal",
-            "default": false
           },
           "attachment_ids": {
             "items": {
@@ -2618,21 +3591,16 @@
             "title": "Attachment Ids"
           }
         },
+        "additionalProperties": false,
         "type": "object",
         "required": [
-          "ticket_id",
-          "body",
-          "sender_id",
-          "sender_role"
+          "body"
         ],
-        "title": "CreateMessageRequest"
+        "title": "CreateMessageRequest",
+        "description": "H1: author, role, visibility and target are never caller-supplied.\n\n``sender_id``/``sender_role`` were removed (the tenant-level actor is derived\nserver-side), and so were ``ticket_id`` (the path parameter is authoritative),\n``message_type`` and ``is_internal``: a tenant-level key may not retarget the\nticket, forge a system message or open an internal note — those belong to an\nH2 role-gated path. ``extra=\"forbid\"`` turns every such attempt into a 422."
       },
       "CreateTicketRequest": {
         "properties": {
-          "tenant_id": {
-            "type": "string",
-            "title": "Tenant Id"
-          },
           "subject": {
             "type": "string",
             "title": "Subject"
@@ -2675,12 +3643,13 @@
             "title": "Context Data"
           }
         },
+        "additionalProperties": false,
         "type": "object",
         "required": [
-          "tenant_id",
           "subject"
         ],
-        "title": "CreateTicketRequest"
+        "title": "CreateTicketRequest",
+        "description": "H1: the tenant is never caller-supplied.\n\n``tenant_id`` was removed from the contract and ``extra=\"forbid\"`` makes an\nattempt to send it a loud 422 instead of a silent override; the owning\ntenant comes only from the verified API-key principal."
       },
       "CreateTicketResponse": {
         "properties": {
@@ -3199,16 +4168,6 @@
         ],
         "title": "InvoiceStatusResponse"
       },
-      "MessageType": {
-        "type": "string",
-        "enum": [
-          "text",
-          "system",
-          "internal_note",
-          "file"
-        ],
-        "title": "MessageType"
-      },
       "MoneroViewOnlyConfig": {
         "properties": {
           "primary_address": {
@@ -3251,16 +4210,6 @@
           "view_key_private"
         ],
         "title": "MoneroViewOnlyConfig"
-      },
-      "ParticipantRole": {
-        "type": "string",
-        "enum": [
-          "tenant_user",
-          "tenant_admin",
-          "support_agent",
-          "super_admin"
-        ],
-        "title": "ParticipantRole"
       },
       "RomaStatusResponse": {
         "properties": {
@@ -3308,6 +4257,28 @@
               }
             ],
             "title": "Error"
+          },
+          "backend": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Backend"
+          },
+          "backend_job_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Backend Job Id"
           }
         },
         "type": "object",
@@ -3355,10 +4326,16 @@
             "default": "k8s_job"
           },
           "backend": {
-            "type": "string",
-            "pattern": "^(local|slurm|ray)$",
-            "title": "Backend",
-            "default": "local"
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(local|slurm|ray|tensordock|vastai|runpod|gpu_worker|aws_ec2)$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Backend"
           },
           "instance_type": {
             "type": "string",
@@ -3366,25 +4343,11 @@
             "description": "GPU type: any, RTX 3060, A100, H100",
             "default": "any"
           },
-          "input_tokens": {
-            "type": "integer",
-            "default": 0,
-            "example": 1500
-          },
-          "output_tokens": {
-            "type": "integer",
-            "default": 0,
-            "example": 500
-          },
-          "plan": {
-            "type": "string",
-            "default": "free",
-            "enum": [
-              "free",
-              "start",
-              "pro",
-              "enterprise"
-            ]
+          "confirmed": {
+            "type": "boolean",
+            "title": "Confirmed",
+            "description": "Подтверждение крупной сметы (REQUIRES_CONFIRMATION)",
+            "default": false
           }
         },
         "additionalProperties": false,
@@ -3426,14 +4389,6 @@
           "tenant_id": {
             "type": "string",
             "title": "Tenant Id"
-          },
-          "estimated_cost_usd": {
-            "type": "number",
-            "example": 0.0015
-          },
-          "spend_cap_remaining": {
-            "type": "number",
-            "example": 49.999
           }
         },
         "type": "object",
@@ -3511,6 +4466,87 @@
           "message"
         ],
         "title": "RotateWalletResponse"
+      },
+      "SupportLoginRequest": {
+        "properties": {
+          "credential": {
+            "type": "string",
+            "format": "password",
+            "title": "Credential",
+            "writeOnly": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "credential"
+        ],
+        "title": "SupportLoginRequest",
+        "description": "Offline-provisioned support credential, exchanged for a session."
+      },
+      "SupportSessionResponse": {
+        "properties": {
+          "actor_id": {
+            "type": "string",
+            "title": "Actor Id"
+          },
+          "roles": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Roles"
+          },
+          "tenant_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Tenant Ids"
+          },
+          "csrf_token": {
+            "type": "string",
+            "title": "Csrf Token"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Expires At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "actor_id",
+          "roles",
+          "tenant_ids",
+          "csrf_token",
+          "expires_at"
+        ],
+        "title": "SupportSessionResponse",
+        "description": "Login response: CSRF token only — the session itself is a cookie."
+      },
+      "TestAlertRequest": {
+        "properties": {
+          "channel": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Channel"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message",
+            "default": "🧪 Тестовый алерт ROMA Execution Bridge v2.1.0"
+          }
+        },
+        "type": "object",
+        "title": "TestAlertRequest",
+        "description": "Запрос на тестовую отправку алерта."
       },
       "TicketDetailResponse": {
         "properties": {
@@ -3651,6 +4687,13 @@
           "type": {
             "type": "string",
             "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
           }
         },
         "type": "object",
@@ -3689,75 +4732,6 @@
           "monero"
         ],
         "title": "WalletType"
-      },
-      "BillingUsage": {
-        "type": "object",
-        "properties": {
-          "tenant_id": {
-            "type": "string",
-            "example": "tenant-pro-01"
-          },
-          "total_gpu_seconds": {
-            "type": "number",
-            "example": 3600.0
-          },
-          "total_input_tokens": {
-            "type": "integer",
-            "example": 1500000
-          },
-          "total_output_tokens": {
-            "type": "integer",
-            "example": 750000
-          },
-          "total_cost_usd": {
-            "type": "number",
-            "example": 3.036
-          },
-          "spend_cap_usd": {
-            "type": "number",
-            "example": 50.0
-          },
-          "plan": {
-            "type": "string",
-            "enum": [
-              "free",
-              "start",
-              "pro",
-              "enterprise"
-            ]
-          },
-          "balance_usd": {
-            "type": "number",
-            "example": 3.036
-          },
-          "remaining_cap_usd": {
-            "type": "number",
-            "example": 46.964
-          },
-          "alert_90pct": {
-            "type": "boolean",
-            "example": false
-          }
-        }
-      },
-      "BillingError": {
-        "type": "object",
-        "properties": {
-          "code": {
-            "type": "string",
-            "example": "SPEND_CAP_EXCEEDED"
-          },
-          "message": {
-            "type": "string",
-            "example": "Spend cap: $45.00/$50.00 (90%). Job exceeds cap."
-          },
-          "current_balance": {
-            "type": "number"
-          },
-          "spend_cap": {
-            "type": "number"
-          }
-        }
       }
     }
   }

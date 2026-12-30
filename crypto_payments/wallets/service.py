@@ -42,6 +42,15 @@ class CryptoWalletService:
             raise ValueError("Monero wallet requires monero_config")
         if request.mode == WalletMode.HOT:
             raise ValueError("HOT mode not allowed — DecisionOS never stores private keys")
+        if request.monero_config is not None:
+            # The RPC address is an operator setting. Taking it from the request would let
+            # a caller make this server send requests to any host, internal ones included.
+            trusted_rpc_url = self._settings.monero_wallet_rpc_url
+            sent_by_client = "wallet_rpc_url" in request.monero_config.model_fields_set
+            if sent_by_client and request.monero_config.wallet_rpc_url != trusted_rpc_url:
+                raise ValueError("wallet_rpc_url is set by the operator and cannot be overridden")
+            monero_config = request.monero_config.model_copy(update={"wallet_rpc_url": trusted_rpc_url})
+            request = request.model_copy(update={"monero_config": monero_config})
 
         wallet = CryptoWallet(
             tenant_id=request.tenant_id,
